@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aarivow Entertainment — Company Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lime:    #E1FC2C;
+  --orange:  #FF5020;
+  --lavender:#BF8FE4;
+  --pink:    #FFE5FC;
+  --blue:    #AAC5FE;
+  --black:   #0D0D0D;
+  --white:   #FFFFFF;
+  --offwhite:#F5F5F0;
+  --gray:    #1A1A1A;
+  --muted:   #888;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* UTILITY */
+.tag {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+.divider { width: 100%; height: 1px; background: rgba(255,255,255,0.1); }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  background: var(--lime);
+  color: var(--black);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 40px 60px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  animation: up 0.7s ease forwards 0.1s;
+}
+.hero-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-mark {
+  width: 52px;
+  height: 52px;
+}
+.logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--black);
+}
+.hero-doc-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--black);
+  opacity: 0.5;
+}
+
+.hero-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 0 20px;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.5);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: up 0.7s ease forwards 0.25s;
+}
+.hero-headline {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(72px, 12vw, 160px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  opacity: 0;
+  animation: up 0.7s ease forwards 0.35s;
+}
+.hero-headline .accent { color: var(--orange); }
+
+.hero-sub {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  opacity: 0;
+  animation: up 0.7s ease forwards 0.5s;
+}
+.hero-desc {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(0,0,0,0.65);
+  max-width: 440px;
+}
+.hero-desc strong { color: var(--black); font-weight: 500; }
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+  padding-top: 6px;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid var(--black);
+  color: var(--black);
+  letter-spacing: 0.04em;
+}
+.pill.filled { background: var(--black); color: var(--lime); }
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  animation: up 0.7s ease forwards 0.65s;
+}
+.hero-location {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+}
+.hero-stats {
+  display: flex;
+  gap: 60px;
+}
+.hero-stat-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--black);
+}
+.hero-stat-lbl {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+  margin-top: 4px;
+}
+
+/* Decorative asterisk (background) */
+.hero-deco {
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 480px;
+  height: 480px;
+  opacity: 0.07;
+  pointer-events: none;
+  animation: spin 40s linear infinite;
+}
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+/* ══════════════════════════════
+   POSITIONING STATEMENT
+══════════════════════════════ */
+.positioning {
+  background: var(--black);
+  padding: 100px 60px;
+}
+.pos-inner {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.pos-label-col .tag { color: var(--lime); border-color: var(--lime); }
+.pos-line {
+  width: 1px;
+  height: 60px;
+  background: rgba(255,255,255,0.15);
+  margin: 20px 0;
+}
+.pos-number {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255,255,255,0.06);
+}
+.pos-content {}
+.pos-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+.pos-heading .hl-lime { color: var(--lime); }
+.pos-heading .hl-orange { color: var(--orange); }
+.pos-body {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+.pos-not-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  margin-top: 0;
+}
+.not-card {
+  background: var(--gray);
+  padding: 28px 24px;
+  border-radius: 0;
+}
+.not-card:first-child { border-radius: 10px 0 0 10px; }
+.not-card:last-child { border-radius: 0 10px 10px 0; }
+.not-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.not-tag.no { color: var(--orange); }
+.not-tag.yes { color: var(--lime); }
+.not-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════
+   WHAT WE DO
+══════════════════════════════ */
+.what {
+  background: var(--orange);
+  padding: 100px 60px;
+  color: var(--black);
+}
+.what-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+.what-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 0.88;
+  color: var(--black);
+}
+.what-intro {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(0,0,0,0.65);
+  max-width: 300px;
+  text-align: right;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+}
+.pillar {
+  background: rgba(0,0,0,0.08);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.pillar:nth-child(1) { border-radius: 12px 0 0 0; }
+.pillar:nth-child(2) { border-radius: 0 12px 0 0; }
+.pillar:nth-child(3) { border-radius: 0 0 0 12px; }
+.pillar:nth-child(4) { border-radius: 0 0 12px 0; }
+.pillar:hover { background: rgba(0,0,0,0.14); }
+.pillar-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 80px;
+  line-height: 1;
+  color: rgba(0,0,0,0.08);
+  position: absolute;
+  right: 32px;
+  top: 24px;
+}
+.pillar-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+.pillar-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--black);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+.pillar-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(0,0,0,0.65);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.pillar-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ptag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(0,0,0,0.12);
+  color: var(--black);
+}
+
+/* ══════════════════════════════
+   REVENUE STREAMS
+══════════════════════════════ */
+.revenue {
+  background: var(--black);
+  padding: 100px 60px;
+}
+.rev-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 60px;
+  gap: 40px;
+}
+.rev-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(56px, 8vw, 110px);
+  line-height: 0.88;
+  color: var(--white);
+}
+.rev-heading span { color: var(--lavender); }
+.rev-note {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 240px;
+  text-align: right;
+  line-height: 1.6;
+  padding-bottom: 8px;
+}
+.streams { display: flex; flex-direction: column; gap: 3px; }
+.stream {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 36px 40px;
+  border-radius: 0;
+  transition: background 0.2s;
+}
+.stream:first-child { border-radius: 12px 12px 0 0; }
+.stream:last-child { border-radius: 0 0 12px 12px; }
+.stream-1 { background: #1a1a1a; }
+.stream-2 { background: #1e1e1e; }
+.stream-3 { background: #222222; }
+.stream-4 { background: #262626; }
+.stream:hover { background: #2a2a2a; }
+.stream-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1;
+}
+.s1 .stream-num { color: var(--lime); }
+.s2 .stream-num { color: var(--orange); }
+.s3 .stream-num { color: var(--lavender); }
+.s4 .stream-num { color: var(--blue); }
+.stream-body {}
+.stream-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.stream-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.stream-components {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.sc-item {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+}
+.s1 .sc-item { background: rgba(225,252,44,0.12); color: var(--lime); }
+.s2 .sc-item { background: rgba(255,80,32,0.12); color: var(--orange); }
+.s3 .sc-item { background: rgba(191,143,228,0.12); color: var(--lavender); }
+.s4 .sc-item { background: rgba(170,197,254,0.12); color: var(--blue); }
+
+/* ══════════════════════════════
+   AUDIENCE
+══════════════════════════════ */
+.audience {
+  background: var(--lavender);
+  padding: 100px 60px;
+  color: var(--black);
+}
+.aud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.aud-left {}
+.aud-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.9;
+  color: var(--black);
+  margin-bottom: 32px;
+}
+.aud-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(0,0,0,0.65);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+.aud-traits { display: flex; flex-wrap: wrap; gap: 10px; }
+.aud-trait {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 100px;
+  background: rgba(0,0,0,0.1);
+  color: var(--black);
+}
+.aud-right {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.aud-card {
+  background: rgba(0,0,0,0.08);
+  border-radius: 0;
+  padding: 32px 28px;
+}
+.aud-card:first-child { border-radius: 12px 12px 0 0; }
+.aud-card:last-child { border-radius: 0 0 12px 12px; }
+.aud-card-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+  margin-bottom: 10px;
+}
+.aud-card-value {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+/* ══════════════════════════════
+   WHY AARIVOW
+══════════════════════════════ */
+.why {
+  background: var(--black);
+  padding: 100px 60px;
+}
+.why-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(52px, 8vw, 110px);
+  line-height: 0.9;
+  color: var(--white);
+  margin-bottom: 60px;
+}
+.why-heading span { color: var(--lime); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.why-card {
+  padding: 40px 32px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.wc1 { background: var(--lime); color: var(--black); }
+.wc2 { background: var(--gray); color: var(--white); }
+.wc3 { background: var(--gray); color: var(--white); }
+.wc4 { background: var(--gray); color: var(--white); }
+.wc5 { background: var(--orange); color: var(--black); }
+.wc6 { background: var(--gray); color: var(--white); }
+.why-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+.wc1 .why-card-icon { background: rgba(0,0,0,0.1); }
+.wc5 .why-card-icon { background: rgba(0,0,0,0.1); }
+.wc2 .why-card-icon,
+.wc3 .why-card-icon,
+.wc4 .why-card-icon,
+.wc6 .why-card-icon { background: rgba(255,255,255,0.08); }
+.why-card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.wc1 .why-card-title,
+.wc5 .why-card-title { color: var(--black); }
+.wc2 .why-card-title,
+.wc3 .why-card-title,
+.wc4 .why-card-title,
+.wc6 .why-card-title { color: var(--white); }
+.why-card-body {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.wc1 .why-card-body,
+.wc5 .why-card-body { color: rgba(0,0,0,0.65); }
+.wc2 .why-card-body,
+.wc3 .why-card-body,
+.wc4 .why-card-body,
+.wc6 .why-card-body { color: var(--muted); }
+
+/* ══════════════════════════════
+   TEAM / ROLES
+══════════════════════════════ */
+.roles {
+  background: var(--pink);
+  color: var(--black);
+  padding: 100px 60px;
+}
+.roles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+.roles-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.9;
+  color: var(--black);
+}
+.roles-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(0,0,0,0.55);
+  max-width: 260px;
+  text-align: right;
+  line-height: 1.6;
+}
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.role-card {
+  background: rgba(0,0,0,0.06);
+  padding: 36px 28px;
+}
+.role-card:nth-child(1) { border-radius: 12px 0 0 0; }
+.role-card:nth-child(3) { border-radius: 0 12px 0 0; }
+.role-card:nth-child(4) { border-radius: 0 0 0 12px; }
+.role-card:last-child { border-radius: 0 0 12px 0; }
+.role-dept {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.4);
+  margin-bottom: 10px;
+}
+.role-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+.role-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(0,0,0,0.6);
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════
+   FOOTER / VISION
+══════════════════════════════ */
+.vision {
+  background: var(--black);
+  padding: 120px 60px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.vision-heading {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 110px);
+  line-height: 0.92;
+  color: var(--white);
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+.vision-heading .lime { color: var(--lime); }
+.vision-heading .orange { color: var(--orange); }
+.vision-heading .lav { color: var(--lavender); }
+.vision-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 60px;
+  line-height: 1.8;
+}
+.vision-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.vision-badge {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.4);
+}
+.vision-badge.active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--black);
+}
+.footer-line {
+  margin-top: 100px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+}
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <!-- Decorative background asterisk -->
+  <svg class="hero-deco" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 10 L100 190 M10 100 L190 100 M25 25 L175 175 M175 25 L25 175 M100 10 C100 10 120 40 100 100 C80 160 100 190 100 190 M10 100 C10 100 40 80 100 100 C160 120 190 100 190 100" stroke="#0D0D0D" stroke-width="8"/>
+  </svg>
+
+  <nav class="hero-nav">
+    <div class="hero-logo">
+      <!-- Asterisk logo mark -->
+      <svg class="logo-mark" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="26" fill="#0D0D0D"/>
+        <g transform="translate(26,26)">
+          <line x1="0" y1="-14" x2="0" y2="14" stroke="#BF8FE4" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="-14" y1="0" x2="14" y2="0" stroke="#BF8FE4" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="-9.9" y1="-9.9" x2="9.9" y2="9.9" stroke="#BF8FE4" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="9.9" y1="-9.9" x2="-9.9" y2="9.9" stroke="#BF8FE4" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="logo-text">Aarivow<br>Entertainment</div>
+    </div>
+    <div class="hero-doc-label">Company Overview · 2025</div>
+  </nav>
+
+  <div class="hero-center">
+    <div class="hero-eyebrow">Delhi NCR · Experiential Entertainment</div>
+    <h1 class="hero-headline">
+      Where<br>
+      <span class="accent">culture</span><br>
+      meets brand.
+    </h1>
+    <div class="hero-sub">
+      <p class="hero-desc">
+        Aarivow Entertainment is a <strong>youth-first experiential company</strong> that creates large-scale music festivals, college events, and branded cultural IPs — monetised through strategic brand partnerships.
+      </p>
+      <div class="hero-pills">
+        <span class="pill filled">Live Events</span>
+        <span class="pill">Brand Activations</span>
+        <span class="pill">IP Development</span>
+        <span class="pill">Community Programs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-location">📍 Delhi NCR, India</div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">Gen Z</div>
+        <div class="hero-stat-lbl">Primary audience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-lbl">Revenue streams</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-lbl">IP potential</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ POSITIONING ══ -->
+<section class="positioning">
+  <div class="pos-inner reveal">
+    <div class="pos-label-col">
+      <span class="tag" style="color:var(--lime);border-color:var(--lime)">Who we are</span>
+      <div class="pos-line"></div>
+      <div class="pos-number">01</div>
+    </div>
+    <div class="pos-content">
+      <h2 class="pos-heading">
+        Not just an<br>
+        <span class="hl-lime">event company.</span><br>
+        A youth culture<br>
+        <span class="hl-orange">platform.</span>
+      </h2>
+      <p class="pos-body">
+        Most event companies are hired to execute someone else's vision. Aarivow builds its own cultural properties — recurring IPs, branded festivals, and community ecosystems — and monetises them through brand partnerships. That distinction is everything.
+      </p>
+      <div class="pos-not-grid">
+        <div class="not-card">
+          <div class="not-tag no">✕ Not this</div>
+          <div class="not-title">A one-off event vendor</div>
+        </div>
+        <div class="not-card">
+          <div class="not-tag no">✕ Not this</div>
+          <div class="not-title">A generic marketing agency</div>
+        </div>
+        <div class="not-card" style="background:var(--lime)">
+          <div class="not-tag yes" style="color:#0D0D0D">✓ This</div>
+          <div class="not-title" style="color:var(--black)">A youth culture & brand monetisation company</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ WHAT WE DO ══ -->
+<section class="what">
+  <div class="what-header reveal">
+    <h2 class="what-heading">What<br>we do.</h2>
+    <p class="what-intro">Four core capabilities that work together to create culture and capture value.</p>
+  </div>
+  <div class="pillars reveal">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Live Events<br>& Festivals</div>
+      <p class="pillar-desc">Open-air music festivals, college fests, and artist-led shows. Designed to be high-energy, Instagrammable, and built for Gen Z audiences across Delhi NCR and beyond.</p>
+      <div class="pillar-tags">
+        <span class="ptag">Music festivals</span>
+        <span class="ptag">College fests</span>
+        <span class="ptag">Artist shows</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Brand Activations<br>& Sponsorships</div>
+      <p class="pillar-desc">We connect brands to youth audiences at the exact moment of cultural engagement — through experience zones, booth activations, sampling, and deep event integrations.</p>
+      <div class="pillar-tags">
+        <span class="ptag">Sponsor packages</span>
+        <span class="ptag">Experience zones</span>
+        <span class="ptag">Brand integration</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">IP Development<br>& Ownership</div>
+      <p class="pillar-desc">We don't just produce events — we build recurring cultural properties. Annual festival brands that audiences return to, and that brands pay a premium to be part of year after year.</p>
+      <div class="pillar-tags">
+        <span class="ptag">Recurring IPs</span>
+        <span class="ptag">Branded festivals</span>
+        <span class="ptag">Multi-year deals</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <div class="pillar-title">Artist & Talent<br>Integration</div>
+      <p class="pillar-desc">We act as the bridge between artists, brands, and audiences — managing bookings, curating lineups, and designing performance experiences that elevate both the event and the artist.</p>
+      <div class="pillar-tags">
+        <span class="ptag">Artist booking</span>
+        <span class="ptag">Lineup curation</span>
+        <span class="ptag">Talent management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ REVENUE STREAMS ══ -->
+<section class="revenue">
+  <div class="rev-header reveal">
+    <h2 class="rev-heading">Revenue<br><span>streams.</span></h2>
+    <p class="rev-note">Four distinct business lines, each with different deal sizes and growth profiles.</p>
+  </div>
+  <div class="streams reveal">
+    <div class="stream stream-1 s1">
+      <div class="stream-num">01</div>
+      <div class="stream-body">
+        <div class="stream-title">College Shows</div>
+        <div class="stream-desc">Colleges hire Aarivow to produce their fests and shows. Revenue is earned on artist booking margins and production management fees. High volume, repeatable, and a strong pipeline builder.</div>
+      </div>
+      <div class="stream-components">
+        <span class="sc-item">Artist booking margin</span>
+        <span class="sc-item">Production fees</span>
+      </div>
+    </div>
+    <div class="stream stream-2 s2">
+      <div class="stream-num">02</div>
+      <div class="stream-body">
+        <div class="stream-title">Brand Deals (Event-linked)</div>
+        <div class="stream-desc">Direct sponsorships attached to events Aarivow is already running. Brands pay to activate — booths, naming rights, sampling, digital integration. Highest margin per deal.</div>
+      </div>
+      <div class="stream-components">
+        <span class="sc-item">Sponsor packages</span>
+        <span class="sc-item">Activation zones</span>
+      </div>
+    </div>
+    <div class="stream stream-3 s3">
+      <div class="stream-num">03</div>
+      <div class="stream-body">
+        <div class="stream-title">IP Shows — Brand Deals</div>
+        <div class="stream-desc">The highest-value stream. Brands associate with Aarivow's owned recurring festivals. Title sponsorships and annual partnerships at premium pricing — compounding brand equity over time.</div>
+      </div>
+      <div class="stream-components">
+        <span class="sc-item">Title sponsorships</span>
+        <span class="sc-item">Annual brand partners</span>
+      </div>
+    </div>
+    <div class="stream stream-4 s4">
+      <div class="stream-num">04</div>
+      <div class="stream-body">
+        <div class="stream-title">Community Activities</div>
+        <div class="stream-desc">Small-brand ground-level programs — campus ambassador networks, influencer partnerships, and community activations. Smaller deal size, but keeps Aarivow embedded in youth culture year-round.</div>
+      </div>
+      <div class="stream-components">
+        <span class="sc-item">Campus ambassadors</span>
+        <span class="sc-item">Influencer programs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ AUDIENCE ══ -->
+<section class="audience">
+  <div class="aud-grid reveal">
+    <div class="aud-left">
+      <div class="tag" style="color:var(--black);border-color:rgba(0,0,0,0.3);margin-bottom:32px">Our audience</div>
+      <h2 class="aud-heading">Built<br>for Gen<br>Z India.</h2>
+      <p class="aud-desc">Every experience Aarivow creates is designed for India's youth — college students and young professionals who discover culture at events, share it online, and build brand affinity through lived experiences.</p>
+      <div class="aud-traits">
+        <span class="aud-trait">College students</span>
+        <span class="aud-trait">Urban youth</span>
+        <span class="aud-trait">Music lovers</span>
+        <span class="aud-trait">18–26 yrs</span>
+        <span class="aud-trait">Delhi NCR</span>
+        <span class="aud-trait">Social-first</span>
+      </div>
+    </div>
+    <div class="aud-right">
+      <div class="aud-card">
+        <div class="aud-card-label">Why this audience matters</div>
+        <div class="aud-card-value">Gen Z drives 40%+ of India's discretionary brand decisions — and they trust experiences, not ads.</div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-card-label">Discovery behaviour</div>
+        <div class="aud-card-value">They discover brands at events, amplify on social, and convert through peer influence.</div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-card-label">What brands want</div>
+        <div class="aud-card-value">Access to this audience in an authentic, non-intrusive cultural context — exactly what Aarivow provides.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ WHY AARIVOW ══ -->
+<section class="why">
+  <h2 class="why-heading reveal">Why <span>Aarivow</span><br>is different.</h2>
+  <div class="why-grid reveal">
+    <div class="why-card wc1">
+      <div class="why-card-icon">🎯</div>
+      <div class="why-card-title">IP-first thinking</div>
+      <div class="why-card-body">We build owned cultural properties, not just execute gigs. This means compounding value — audiences grow, brand premiums increase, costs stay manageable.</div>
+    </div>
+    <div class="why-card wc2">
+      <div class="why-card-icon">🤝</div>
+      <div class="why-card-title">Three-sided model</div>
+      <div class="why-card-body">We sit at the intersection of artists, audiences, and brands — making us irreplaceable to each. No single side can replicate what we do for the other two.</div>
+    </div>
+    <div class="why-card wc3">
+      <div class="why-card-icon">📱</div>
+      <div class="why-card-title">Offline + online</div>
+      <div class="why-card-body">Every event is also a content event. Influencer integrations and social campaigns extend reach far beyond the venue — multiplying brand ROI.</div>
+    </div>
+    <div class="why-card wc4">
+      <div class="why-card-icon">🏙️</div>
+      <div class="why-card-title">Delhi NCR advantage</div>
+      <div class="why-card-body">Deep roots in India's largest metro youth market, with direct access to hundreds of colleges, artists, and brand decision-makers.</div>
+    </div>
+    <div class="why-card wc5">
+      <div class="why-card-icon">📈</div>
+      <div class="why-card-title">Scalable model</div>
+      <div class="why-card-body">College shows build the network. Brand deals build the revenue. IP shows build the legacy. Each stream feeds the next — by design.</div>
+    </div>
+    <div class="why-card wc6">
+      <div class="why-card-icon">🎨</div>
+      <div class="why-card-title">Culture, not just events</div>
+      <div class="why-card-body">We don't produce events — we create cultural moments. That's a fundamentally different brief, and it's what separates Aarivow from every other event company in the market.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ ROLES ══ -->
+<section class="roles">
+  <div class="roles-header reveal">
+    <h2 class="roles-heading">The<br>team.</h2>
+    <p class="roles-sub">A startup-stage company, built for people who want to own outcomes — not just fill roles.</p>
+  </div>
+  <div class="roles-grid reveal">
+    <div class="role-card">
+      <div class="role-dept">Leadership</div>
+      <div class="role-title">Founder's Office</div>
+      <div class="role-desc">Strategy, operations, research, and execution support directly with the founder. Exposure to everything.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-dept">Revenue</div>
+      <div class="role-title">Brand Partnerships</div>
+      <div class="role-desc">Pitch brands, build decks, close sponsorship deals. The most revenue-critical role in the company.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-dept">Operations</div>
+      <div class="role-title">Event Production</div>
+      <div class="role-desc">Plan, coordinate, and execute events on the ground. You make the show actually happen.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-dept">Creative</div>
+      <div class="role-title">Experience Design</div>
+      <div class="role-desc">Concept events, design themes, shape audience journeys. Creativity meets crowd psychology.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-dept">Growth</div>
+      <div class="role-title">Digital & Content</div>
+      <div class="role-desc">Social campaigns, influencer tie-ins, pre/post event content. Make the events go viral.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-dept">Senior</div>
+      <div class="role-title">Brand Marketing</div>
+      <div class="role-desc">Build the Aarivow brand identity, scale IPs, own the positioning and PR narrative.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ VISION ══ -->
+<section class="vision">
+  <h2 class="vision-heading reveal">
+    Building the<br>
+    <span class="lime">cultural</span> pulse<br>
+    of <span class="orange">youth</span><br>
+    <span class="lav">India.</span>
+  </h2>
+  <p class="vision-desc reveal">
+    Aarivow is building the infrastructure for how brands reach young India — not through ads, but through the moments they actually live in.
+  </p>
+  <div class="vision-bottom reveal">
+    <span class="vision-badge active">Delhi NCR</span>
+    <span class="vision-badge">Expanding across India</span>
+    <span class="vision-badge">Brand-first IP model</span>
+    <span class="vision-badge">Gen Z entertainment</span>
+  </div>
+  <div class="footer-line">
+    <div class="footer-brand">
+      <svg width="28" height="28" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="26" fill="#1a1a1a"/>
+        <g transform="translate(26,26)">
+          <line x1="0" y1="-12" x2="0" y2="12" stroke="#BF8FE4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-12" y1="0" x2="12" y2="0" stroke="#BF8FE4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#BF8FE4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="8.5" y1="-8.5" x2="-8.5" y2="8.5" stroke="#BF8FE4" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span class="footer-name">Aarivow Entertainment</span>
+    </div>
+    <div class="footer-copy">© 2025 Aarivow Ventures LLP · Delhi NCR</div>
+  </div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

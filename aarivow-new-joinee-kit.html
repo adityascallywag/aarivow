@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aarivow Entertainment — New Joinee Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lime:     #E1FC2C;
+  --orange:   #FF5020;
+  --lavender: #BF8FE4;
+  --pink:     #FFE5FC;
+  --blue:     #AAC5FE;
+  --black:    #0D0D0D;
+  --gray1:    #141414;
+  --gray2:    #1C1C1C;
+  --gray3:    #242424;
+  --gray4:    #2E2E2E;
+  --white:    #FFFFFF;
+  --offwhite: #F5F2EC;
+  --muted:    #666;
+  --sidebar-w: 280px;
+  --ff-display: 'Fraunces', serif;
+  --ff-body:    'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--gray1);
+  border-right: 1px solid rgba(255,255,255,0.06);
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sb-brand {
+  padding: 32px 28px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sb-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sb-logo-mark {
+  width: 36px; height: 36px; flex-shrink: 0;
+}
+.sb-logo-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--white);
+}
+.sb-kit-label {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lime);
+  background: rgba(225,252,44,0.1);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.sb-nav { padding: 20px 0; flex: 1; }
+.sb-section-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 14px 28px 6px;
+}
+.sb-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 28px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.sb-link:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+.sb-link.active { color: var(--lime); border-left-color: var(--lime); background: rgba(225,252,44,0.05); }
+.sb-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.sb-footer {
+  padding: 20px 28px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.5;
+}
+
+/* ─── MAIN CONTENT ─── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ─── SECTION SHARED ─── */
+.doc-section {
+  padding: 80px 72px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.doc-section:last-child { border-bottom: none; }
+
+.sec-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sec-num {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sec-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+.tag-lime   { color: var(--lime);     border-color: rgba(225,252,44,0.3);   background: rgba(225,252,44,0.07); }
+.tag-orange { color: var(--orange);   border-color: rgba(255,80,32,0.3);    background: rgba(255,80,32,0.07); }
+.tag-lav    { color: var(--lavender); border-color: rgba(191,143,228,0.3);  background: rgba(191,143,228,0.07); }
+.tag-blue   { color: var(--blue);     border-color: rgba(170,197,254,0.3);  background: rgba(170,197,254,0.07); }
+.tag-pink   { color: #c060a0;         border-color: rgba(255,229,252,0.3);  background: rgba(255,229,252,0.07); }
+.tag-white  { color: var(--white);    border-color: rgba(255,255,255,0.2);  background: rgba(255,255,255,0.05); }
+
+.sec-title {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  margin-bottom: 36px;
+}
+
+.sec-lead {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.7);
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+.sec-lead strong { color: var(--white); font-weight: 500; }
+
+/* ─── CARD GRIDS ─── */
+.card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+.card-grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; }
+
+.card {
+  background: var(--gray2);
+  padding: 32px 28px;
+  border-radius: 0;
+  transition: background 0.2s;
+}
+.card:hover { background: var(--gray3); }
+.card.r-tl { border-radius: 12px 0 0 0; }
+.card.r-tr { border-radius: 0 12px 0 0; }
+.card.r-bl { border-radius: 0 0 0 12px; }
+.card.r-br { border-radius: 0 0 12px 0; }
+.card.r-all { border-radius: 12px; }
+.card.lime-bg  { background: var(--lime);     color: var(--black); }
+.card.orange-bg{ background: var(--orange);   color: var(--black); }
+.card.lav-bg   { background: var(--lavender); color: var(--black); }
+.card.blue-bg  { background: var(--blue);     color: var(--black); }
+
+.card-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.card.lime-bg  .card-label,
+.card.orange-bg .card-label,
+.card.lav-bg   .card-label,
+.card.blue-bg  .card-label { color: rgba(0,0,0,0.4); }
+
+.card-title {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.card.lime-bg .card-title,
+.card.orange-bg .card-title,
+.card.lav-bg .card-title,
+.card.blue-bg .card-title { color: var(--black); }
+
+.card-body {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.55);
+}
+.card.lime-bg .card-body,
+.card.orange-bg .card-body,
+.card.lav-bg .card-body,
+.card.blue-bg .card-body { color: rgba(0,0,0,0.65); }
+
+/* ─── POLICY BLOCKS ─── */
+.policy-block {
+  background: var(--gray2);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.policy-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  user-select: none;
+}
+.policy-header:hover { background: rgba(255,255,255,0.02); }
+.policy-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.policy-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--white);
+  flex: 1;
+}
+.policy-badge {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+.badge-required { background: rgba(255,80,32,0.15); color: var(--orange); }
+.badge-info     { background: rgba(170,197,254,0.15); color: var(--blue); }
+.badge-culture  { background: rgba(225,252,44,0.12); color: var(--lime); }
+.policy-chevron {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.25s;
+  margin-left: 8px;
+}
+.policy-block.open .policy-chevron { transform: rotate(180deg); }
+.policy-body {
+  padding: 0 28px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+.policy-block.open .policy-body { max-height: 3000px; padding: 28px 28px; }
+
+.policy-body p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
+}
+.policy-body p strong { color: var(--white); font-weight: 500; }
+
+.policy-body ul, .policy-body ol {
+  margin-left: 20px;
+  margin-bottom: 16px;
+}
+.policy-body li {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 4px;
+}
+.policy-body li strong { color: var(--white); font-weight: 500; }
+
+.policy-sub-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  margin-top: 24px;
+}
+.policy-sub-title:first-child { margin-top: 0; }
+
+.policy-highlight {
+  background: rgba(225,252,44,0.06);
+  border-left: 3px solid var(--lime);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.policy-highlight p { color: rgba(255,255,255,0.75); margin: 0; }
+.policy-highlight p strong { color: var(--lime); }
+
+.policy-warn {
+  background: rgba(255,80,32,0.06);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.policy-warn p { color: rgba(255,255,255,0.75); margin: 0; }
+.policy-warn p strong { color: var(--orange); }
+
+/* ─── TABLE ─── */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+}
+.doc-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.doc-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.65);
+  line-height: 1.5;
+  vertical-align: top;
+}
+.doc-table tr:last-child td { border-bottom: none; }
+.doc-table tr:hover td { background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.8); }
+.doc-table td strong { color: var(--white); font-weight: 500; }
+.td-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+.pill-lime   { background: rgba(225,252,44,0.12); color: var(--lime); }
+.pill-orange { background: rgba(255,80,32,0.12);  color: var(--orange); }
+.pill-lav    { background: rgba(191,143,228,0.12); color: var(--lavender); }
+.pill-blue   { background: rgba(170,197,254,0.12); color: var(--blue); }
+
+/* ─── CHECKLIST ─── */
+.checklist { display: flex; flex-direction: column; gap: 3px; margin: 0; }
+.check-group {
+  background: var(--gray2);
+  border-radius: 0;
+  overflow: hidden;
+}
+.check-group:first-child { border-radius: 12px 12px 0 0; }
+.check-group:last-child  { border-radius: 0 0 12px 12px; }
+.check-group-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.check-phase {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 700;
+}
+.check-phase-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.check-items { padding: 8px 0; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.check-item:hover { background: rgba(255,255,255,0.02); }
+.check-box {
+  width: 18px; height: 18px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.check-item.done .check-box {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.check-tick {
+  display: none;
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 700;
+}
+.check-item.done .check-tick { display: block; }
+.check-text {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.65);
+}
+.check-item.done .check-text {
+  color: rgba(255,255,255,0.3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255,255,255,0.2);
+}
+.check-item.done .check-text strong { color: rgba(255,255,255,0.3); }
+.check-text strong { color: var(--white); font-weight: 500; }
+
+/* ─── VALUES ─── */
+.values-list { display: flex; flex-direction: column; gap: 3px; }
+.value-row {
+  display: grid;
+  grid-template-columns: 60px 200px 1fr;
+  align-items: start;
+  gap: 0;
+  background: var(--gray2);
+  border-radius: 0;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+.value-row:first-child { border-radius: 12px 12px 0 0; }
+.value-row:last-child  { border-radius: 0 0 12px 12px; }
+.value-row:hover { background: var(--gray3); }
+.value-num-col {
+  padding: 28px 20px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.value-num {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 28px;
+  color: rgba(255,255,255,0.1);
+}
+.value-name-col {
+  padding: 28px 24px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.value-name {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.value-word {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.value-desc-col {
+  padding: 28px 32px;
+}
+.value-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.55);
+}
+.value-desc strong { color: var(--white); font-weight: 500; }
+
+/* ─── HERO SECTION (Welcome) ─── */
+.welcome-hero {
+  background: var(--lime);
+  color: var(--black);
+  padding: 80px 72px;
+  position: relative;
+  overflow: hidden;
+}
+.wh-deco {
+  position: absolute;
+  right: -60px; top: 50%;
+  transform: translateY(-50%);
+  width: 360px; height: 360px;
+  opacity: 0.06;
+}
+.wh-kit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+  margin-bottom: 28px;
+}
+.wh-title {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(52px, 7vw, 100px);
+  line-height: 0.88;
+  color: var(--black);
+  margin-bottom: 32px;
+}
+.wh-title span { color: var(--orange); }
+.wh-body {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(0,0,0,0.65);
+  max-width: 620px;
+  margin-bottom: 40px;
+}
+.wh-body strong { color: var(--black); font-weight: 500; }
+.wh-sig {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.wh-sig-role {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+}
+
+/* ─── PROGRESS BAR ─── */
+.progress-wrap {
+  background: var(--gray1);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 14px 72px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.progress-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.progress-bar-bg {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--lime);
+  border-radius: 2px;
+  transition: width 0.3s;
+  width: 0%;
+}
+.progress-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lime);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ─── QUICK STATS STRIP ─── */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.stat-cell {
+  padding: 32px 28px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-n {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 42px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-l {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── DIVIDER ─── */
+.inner-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin: 36px 0;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">
+      <svg class="sb-logo-mark" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="18" fill="#E1FC2C"/>
+        <g transform="translate(18,18)">
+          <line x1="0" y1="-10" x2="0" y2="10" stroke="#0D0D0D" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="-10" y1="0" x2="10" y2="0" stroke="#0D0D0D" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="-7" y1="-7" x2="7" y2="7" stroke="#0D0D0D" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="7" y1="-7" x2="-7" y2="7" stroke="#0D0D0D" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="sb-logo-name">Aarivow<br>Entertainment</div>
+    </div>
+    <span class="sb-kit-badge">New Joinee Kit</span>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-section-label">Getting Started</div>
+    <a class="sb-link active" href="#welcome">    <span class="sb-dot"></span> Welcome Letter</a>
+    <a class="sb-link"        href="#dna">        <span class="sb-dot"></span> Company DNA</a>
+    <a class="sb-link"        href="#values">     <span class="sb-dot"></span> Our Values & Ethos</a>
+    <a class="sb-link"        href="#checklist">  <span class="sb-dot"></span> Onboarding Checklist</a>
+
+    <div class="sb-section-label">Culture</div>
+    <a class="sb-link"        href="#culture">    <span class="sb-dot"></span> Work Culture</a>
+    <a class="sb-link"        href="#conduct">    <span class="sb-dot"></span> Code of Conduct</a>
+    <a class="sb-link"        href="#comms">      <span class="sb-dot"></span> Communication</a>
+
+    <div class="sb-section-label">Policies</div>
+    <a class="sb-link"        href="#leave">      <span class="sb-dot"></span> Leave Policy</a>
+    <a class="sb-link"        href="#social">     <span class="sb-dot"></span> Social Media Policy</a>
+    <a class="sb-link"        href="#ip">         <span class="sb-dot"></span> IP & Confidentiality</a>
+    <a class="sb-link"        href="#expenses">   <span class="sb-dot"></span> Expenses & Reimbursement</a>
+
+    <div class="sb-section-label">Growth</div>
+    <a class="sb-link"        href="#growth">     <span class="sb-dot"></span> Performance & Growth</a>
+    <a class="sb-link"        href="#roles">      <span class="sb-dot"></span> Role Expectations</a>
+  </nav>
+
+  <div class="sb-footer">
+    Last updated: June 2025<br>
+    Questions → hr@aarivow.com
+  </div>
+</aside>
+
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="main">
+
+  <!-- Progress bar -->
+  <div class="progress-wrap">
+    <span class="progress-label">Onboarding progress</span>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog"></div></div>
+    <span class="progress-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- ── 01. WELCOME ── -->
+  <section class="welcome-hero" id="welcome">
+    <svg class="wh-deco" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <line x1="0" y1="-80" x2="0" y2="80" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+        <line x1="-80" y1="0" x2="80" y2="0" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+        <line x1="-56" y1="-56" x2="56" y2="56" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+        <line x1="56" y1="-56" x2="-56" y2="56" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="wh-kit-badge">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1"/><path d="M7 4v3.5l2 2" stroke="rgba(0,0,0,0.4)" stroke-width="1" stroke-linecap="round" fill="none"/></svg>
+      Internal Document · Confidential
+    </div>
+    <h1 class="wh-title">Welcome<br>to <span>Aarivow.</span></h1>
+    <p class="wh-body">
+      You've just joined one of Delhi NCR's most exciting youth entertainment startups — and we don't say that lightly. Aarivow is not a job. It's a <strong>front-row seat to building culture</strong> for a generation that refuses to be bored.<br><br>
+      This kit is your complete guide to how we work, what we believe, and what we expect from each other. Read it once with attention. Come back to it often. And if something's unclear, our door is always open.<br><br>
+      We hired you because we believe in you. Now let's build something worth talking about.
+    </p>
+    <div class="wh-sig">The Aarivow Team</div>
+    <div class="wh-sig-role">Aarivow Entertainment · Delhi NCR</div>
+  </section>
+
+  <!-- Quick stats -->
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-n" style="color:var(--lime)">4</div>
+      <div class="stat-l">Revenue streams</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-n" style="color:var(--orange)">Gen Z</div>
+      <div class="stat-l">Our audience</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-n" style="color:var(--lavender)">Delhi</div>
+      <div class="stat-l">NCR base</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-n" style="color:var(--blue)">∞</div>
+      <div class="stat-l">IP potential</div>
+    </div>
+  </div>
+
+
+  <!-- ── 02. COMPANY DNA ── -->
+  <section class="doc-section" id="dna">
+    <div class="sec-eyebrow">
+      <span class="sec-num">02</span>
+      <span class="sec-tag tag-lime">Company DNA</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--lime)">What is<br>Aarivow?</h2>
+    <p class="sec-lead">
+      Aarivow Entertainment is a <strong>youth-first experiential entertainment company</strong> based in Delhi NCR. We create large-scale music festivals, college events, and branded cultural IPs — and monetise them through strategic brand partnerships. We sit at the intersection of entertainment, marketing, and youth culture.
+    </p>
+
+    <div class="card-grid-2">
+      <div class="card r-tl">
+        <div class="card-label">Our mission</div>
+        <div class="card-title">Build cultural moments that matter to young India.</div>
+        <div class="card-body">Not one-off events. Not logo placements. Real experiences that audiences remember, brands want to be part of, and artists want to perform at.</div>
+      </div>
+      <div class="card r-tr lime-bg">
+        <div class="card-label">Our model</div>
+        <div class="card-title">Own the IP. Partner with brands. Serve the audience.</div>
+        <div class="card-body">We build recurring cultural properties that grow in value. Brands pay to access our audience. Artists want our stage. Audiences come back every year.</div>
+      </div>
+      <div class="card r-bl orange-bg">
+        <div class="card-label">What we are NOT</div>
+        <div class="card-title">Not an event vendor. Not a marketing agency.</div>
+        <div class="card-body">We don't get hired to execute other people's events. We build our own. That distinction changes everything about how we think, work, and grow.</div>
+      </div>
+      <div class="card r-br">
+        <div class="card-label">Where we're going</div>
+        <div class="card-title">The cultural pulse of youth India — nationwide.</div>
+        <div class="card-body">Starting in Delhi NCR, building IPs that travel across India. The goal is to own the moments that define how Gen Z India experiences music, culture, and brands.</div>
+      </div>
+    </div>
+
+    <hr class="inner-divider"/>
+
+    <h3 style="font-family:var(--ff-display);font-style:italic;font-size:28px;color:var(--white);margin-bottom:20px;">Our four business lines</h3>
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Stream</th>
+          <th>What it is</th>
+          <th>Revenue type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-pill pill-lime">01</span></td>
+          <td><strong>College Shows</strong></td>
+          <td>Colleges hire us to produce their fests and shows. We earn on artist booking margins + production fees.</td>
+          <td>Service / per-gig</td>
+        </tr>
+        <tr>
+          <td><span class="td-pill pill-orange">02</span></td>
+          <td><strong>Brand Deals (Event-linked)</strong></td>
+          <td>Direct sponsorships attached to events we run. Brands pay to activate — booths, naming, sampling.</td>
+          <td>Sponsorship</td>
+        </tr>
+        <tr>
+          <td><span class="td-pill pill-lav">03</span></td>
+          <td><strong>IP Shows — Brand Deals</strong></td>
+          <td>Brands associate with our owned recurring festivals. Title sponsorships, annual partnerships.</td>
+          <td>Premium / recurring</td>
+        </tr>
+        <tr>
+          <td><span class="td-pill pill-blue">04</span></td>
+          <td><strong>Community Activities</strong></td>
+          <td>Campus ambassador networks, influencer programs, small-brand ground-level activations.</td>
+          <td>Program / retainer</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ── 03. VALUES & ETHOS ── -->
+  <section class="doc-section" id="values">
+    <div class="sec-eyebrow">
+      <span class="sec-num">03</span>
+      <span class="sec-tag tag-orange">Values & Ethos</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--orange)">What we<br>stand for.</h2>
+    <p class="sec-lead">
+      These are not values on a wall. They are the operating principles that govern how we make decisions, how we treat each other, and how we show up for our audiences and brand partners every single day.
+    </p>
+
+    <div class="values-list">
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">01</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--lime)">Culture First</div>
+          <div class="value-word">Authenticity</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">We don't make events for brands. We make events for <strong>people</strong> — and invite brands in. The moment we flip that order, we lose everything. Every decision starts with: does this make the experience better for our audience?</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">02</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--orange)">Ownership Mentality</div>
+          <div class="value-word">Accountability</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">At Aarivow, there is no "that's not my job." We are a small team building something big. <strong>Everyone owns their outcomes</strong> — from concept to execution to post-event report. If it's in your lane, you drive it all the way.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">03</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--lavender)">Move Fast, Think Sharp</div>
+          <div class="value-word">Speed + Clarity</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">The entertainment industry moves at the speed of a trending song. We have to move faster. <strong>Speed is a competitive advantage</strong>, but only when paired with sharp thinking. We prefer a fast, clear decision over a slow, perfect one.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">04</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--blue)">Radical Honesty</div>
+          <div class="value-word">Transparency</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">We say what we mean, and we mean what we say — to clients, to artists, and to each other. <strong>No politics. No gossip. No hidden agendas.</strong> Honest feedback, delivered with care, is the fastest path to getting better.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">05</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--lime)">Hustle with Heart</div>
+          <div class="value-word">Passion</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">We work hard — harder than most — because we actually love what we do. But <strong>hustle without empathy is just noise.</strong> We take care of our team, our artists, our partners, and our audience. That's what makes the work worth doing.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">06</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--orange)">Build to Last</div>
+          <div class="value-word">Long-term thinking</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">We are not here to put on one great show and disappear. We are <strong>building IPs, relationships, and a brand</strong> that compounds in value over years. Every shortcut we take today is debt we pay back later. We build right, the first time.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 04. ONBOARDING CHECKLIST ── -->
+  <section class="doc-section" id="checklist">
+    <div class="sec-eyebrow">
+      <span class="sec-num">04</span>
+      <span class="sec-tag tag-lav">Onboarding</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--lavender)">Your first<br>30 days.</h2>
+    <p class="sec-lead">
+      Tick these off as you go. Your onboarding is considered complete when everything in <strong>Month 1</strong> is done. Your manager will check in at Day 7 and Day 30.
+    </p>
+
+    <div class="checklist" id="onboarding-list">
+
+      <div class="check-group">
+        <div class="check-group-header">
+          <div class="check-phase" style="color:var(--lime)">Day 1</div>
+          <div class="check-phase-label">— Your first day</div>
+        </div>
+        <div class="check-items">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Meet your team</strong> — introductions, a brief office/workspace tour, and a team lunch or coffee.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Read this entire document</strong> — policies, values, and checklist. Ask questions freely.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Set up your tools</strong> — email, WhatsApp work group, Google Drive access, and any project tools your team uses.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Sign your offer letter & NDA</strong> — hand over to HR before EOD.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>1:1 with your manager</strong> — understand your role, immediate priorities, and first week plan.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-group">
+        <div class="check-group-header">
+          <div class="check-phase" style="color:var(--orange)">Week 1</div>
+          <div class="check-phase-label">— Get oriented</div>
+        </div>
+        <div class="check-items">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Study past events</strong> — review decks, photos, and post-event reports from at least 2 previous Aarivow events.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Understand current brand partners</strong> — who are they, what did we promise, what's the status.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Follow Aarivow on all social channels</strong> — Instagram, LinkedIn, and any active campaign handles.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Map your role to the business</strong> — write a 1-paragraph answer to: "How does my role directly support Aarivow's revenue?" Share with your manager.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Week 1 check-in with manager</strong> — share observations, questions, and your initial take on priorities.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-group">
+        <div class="check-group-header">
+          <div class="check-phase" style="color:var(--lavender)">Week 2–3</div>
+          <div class="check-phase-label">— Start contributing</div>
+        </div>
+        <div class="check-items">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Own your first deliverable</strong> — pick up a real task (not busywork) and ship it.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Attend a brand meeting or event planning session</strong> — observe, take notes, ask smart questions.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Submit your bank details & PAN for payroll</strong> — to HR by end of week 2.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Read the brand guidelines</strong> — understand how Aarivow communicates visually and in writing.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-group">
+        <div class="check-group-header">
+          <div class="check-phase" style="color:var(--blue)">Month 1</div>
+          <div class="check-phase-label">— Prove your presence</div>
+        </div>
+        <div class="check-items">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Submit your 30-day report</strong> — 1 page: what you've learned, what you've shipped, what you want to own next.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>30-day review with manager</strong> — two-way feedback on performance, fit, and growth path.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Propose one idea</strong> — anything: a new brand to pitch, an event concept, a process improvement. Document it and share.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-text"><strong>Confirm your OKRs for Month 2</strong> — agree on 2–3 clear goals with your manager.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── 05. WORK CULTURE ── -->
+  <section class="doc-section" id="culture">
+    <div class="sec-eyebrow">
+      <span class="sec-num">05</span>
+      <span class="sec-tag tag-lime">Work Culture</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--lime)">How we<br>work.</h2>
+    <p class="sec-lead">
+      We are a startup. That means <strong>high ownership, high energy, and high accountability</strong> — and in return, high growth, real autonomy, and the thrill of building something from the ground up.
+    </p>
+
+    <div class="card-grid-3" style="margin-bottom:3px">
+      <div class="card r-tl">
+        <div class="card-label">Environment</div>
+        <div class="card-title">Startup-stage. Always.</div>
+        <div class="card-body">We don't have every process figured out yet — and that's the point. You'll help build them. Comfort with ambiguity is not optional here.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Hours</div>
+        <div class="card-title">Output over attendance.</div>
+        <div class="card-body">We care about what you deliver, not when you showed up. Event days are all-hands. Regular days are flexible. Communicate your availability clearly.</div>
+      </div>
+      <div class="card r-tr">
+        <div class="card-label">Decision-making</div>
+        <div class="card-title">Move, then inform.</div>
+        <div class="card-body">We encourage bias toward action. Make the call. Tell your manager. Learn from the result. Waiting for permission on every small thing will slow everyone down.</div>
+      </div>
+    </div>
+    <div class="card-grid-3">
+      <div class="card r-bl lime-bg">
+        <div class="card-label">Meetings</div>
+        <div class="card-title">Short, purposeful, documented.</div>
+        <div class="card-body">Every meeting needs an agenda and an outcome. If there's no decision or action item at the end, it should have been a WhatsApp message.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Event days</div>
+        <div class="card-title">All hands on deck.</div>
+        <div class="card-body">On event days, role boundaries dissolve. Everyone does what the event needs. This is non-negotiable — it's also the most exciting part of the job.</div>
+      </div>
+      <div class="card r-br">
+        <div class="card-label">Remote work</div>
+        <div class="card-title">By agreement, not default.</div>
+        <div class="card-body">Remote work is available for focused tasks. But collaboration, pitching, and event prep happen in person. Discuss with your manager for your function's norms.</div>
+      </div>
+    </div>
+
+    <hr class="inner-divider"/>
+
+    <div class="policy-highlight">
+      <p><strong>The Aarivow standard:</strong> We hold ourselves to the same energy and quality that we put on stage. If our events are world-class, our work behind the scenes has to be world-class too. No half-measures.</p>
+    </div>
+  </section>
+
+
+  <!-- ── 06. CODE OF CONDUCT ── -->
+  <section class="doc-section" id="conduct">
+    <div class="sec-eyebrow">
+      <span class="sec-num">06</span>
+      <span class="sec-tag tag-orange">Code of Conduct</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--orange)">How we<br>behave.</h2>
+    <p class="sec-lead">
+      Our code of conduct is not a list of restrictions — it's a description of the kind of people we want to be, and the culture we are protecting together.
+    </p>
+
+    <div class="policy-block open" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(225,252,44,0.1)">🤝</div>
+        <div class="policy-title">Respect & Inclusion</div>
+        <span class="policy-badge badge-required">Required</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-sub-title">The standard</div>
+        <p>Every person at Aarivow — team member, intern, artist, brand partner, or vendor — is to be treated with dignity and respect. Full stop.</p>
+        <ul>
+          <li>No discrimination based on gender, caste, religion, sexuality, background, or appearance.</li>
+          <li>No harassment — verbal, written, or physical — of any kind.</li>
+          <li>Disagreements are healthy. Personal attacks are not.</li>
+          <li>We are especially protective of interns and junior team members. Seniors set the tone.</li>
+        </ul>
+        <div class="policy-warn">
+          <p><strong>Zero tolerance:</strong> Harassment, discrimination, or bullying of any kind will result in immediate termination. There are no second chances on this one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(255,80,32,0.1)">🔒</div>
+        <div class="policy-title">Confidentiality & Professionalism</div>
+        <span class="policy-badge badge-required">Required</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-sub-title">What stays inside</div>
+        <p>Information about our clients, brand deals, artists, pricing, strategies, and internal operations is <strong>strictly confidential</strong>.</p>
+        <ul>
+          <li>Do not share deal terms, client names, or event details outside the company without explicit permission.</li>
+          <li>Do not discuss internal conflicts, team dynamics, or business challenges on social media or with external parties.</li>
+          <li>If you're unsure whether something is shareable, ask first.</li>
+        </ul>
+        <div class="policy-sub-title">Professional representation</div>
+        <p>When you are at an event, meeting, or any external interaction, you represent Aarivow. <strong>Dress appropriately. Speak professionally. Act with intention.</strong></p>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(170,197,254,0.1)">⚖️</div>
+        <div class="policy-title">Conflicts of Interest</div>
+        <span class="policy-badge badge-required">Required</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>You must disclose any situation where your personal interests could conflict with Aarivow's interests — including freelance work, personal relationships with vendors or artists, or financial interests in competing businesses.</p>
+        <ul>
+          <li>Freelance work in the same industry requires written approval from management.</li>
+          <li>You cannot represent a competing event company or brand activation agency while employed at Aarivow.</li>
+          <li>Personal relationships with vendors must be disclosed to avoid conflicts in procurement.</li>
+        </ul>
+        <div class="policy-highlight">
+          <p><strong>When in doubt, disclose.</strong> We will always handle disclosures with fairness and confidentiality.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(191,143,228,0.1)">🍻</div>
+        <div class="policy-title">Events & After-Parties</div>
+        <span class="policy-badge badge-culture">Culture</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>We work at music festivals and entertainment events. Alcohol is often present. A few ground rules:</p>
+        <ul>
+          <li>You are <strong>on duty at all Aarivow events</strong> until officially released by your manager — even at after-parties where Aarivow is hosting.</li>
+          <li>Never consume alcohol or any substance during active event operations, artist coordination, or client-facing moments.</li>
+          <li>Use good judgment. If you're not sure you're okay to represent the brand, you're not okay.</li>
+          <li>Look out for your teammates. We leave together, or we make sure everyone is safe before we leave.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 07. COMMUNICATION ── -->
+  <section class="doc-section" id="comms">
+    <div class="sec-eyebrow">
+      <span class="sec-num">07</span>
+      <span class="sec-tag tag-blue">Communication</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--blue)">How we<br>communicate.</h2>
+    <p class="sec-lead">
+      In a fast-moving company, <strong>bad communication is the most expensive mistake</strong> you can make. We have simple norms — stick to them.
+    </p>
+
+    <table class="doc-table" style="margin-bottom:32px">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Used for</th>
+          <th>Response time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>WhatsApp (work group)</strong></td>
+          <td>Day-to-day updates, quick decisions, event coordination, urgent flags</td>
+          <td><span class="td-pill pill-orange">Within 2 hours</span></td>
+        </tr>
+        <tr>
+          <td><strong>Email</strong></td>
+          <td>External communication, formal documentation, contracts, proposals</td>
+          <td><span class="td-pill pill-lime">Within 24 hours</span></td>
+        </tr>
+        <tr>
+          <td><strong>In-person / calls</strong></td>
+          <td>Strategy discussions, creative brainstorms, sensitive conversations</td>
+          <td>Scheduled in advance</td>
+        </tr>
+        <tr>
+          <td><strong>Google Drive / Docs</strong></td>
+          <td>Shared documents, proposals, event plans, reports</td>
+          <td>Keep updated in real-time</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-grid-2">
+      <div class="card r-tl r-bl">
+        <div class="card-label">What good communication looks like</div>
+        <div class="card-body" style="color:rgba(255,255,255,0.65)">
+          ✓ &nbsp;Reply to messages, even if just to acknowledge<br>
+          ✓ &nbsp;Over-communicate when things change<br>
+          ✓ &nbsp;Give context, not just status updates<br>
+          ✓ &nbsp;Say "I don't know" rather than guess<br>
+          ✓ &nbsp;Document decisions in writing
+        </div>
+      </div>
+      <div class="card r-tr r-br orange-bg">
+        <div class="card-label">What we avoid</div>
+        <div class="card-body">
+          ✗ &nbsp;Going silent when things go wrong<br>
+          ✗ &nbsp;Communicating conflict over text<br>
+          ✗ &nbsp;"Seen-zoning" work messages<br>
+          ✗ &nbsp;Making promises you can't keep<br>
+          ✗ &nbsp;Sharing internal matters externally
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 08. LEAVE POLICY ── -->
+  <section class="doc-section" id="leave">
+    <div class="sec-eyebrow">
+      <span class="sec-num">08</span>
+      <span class="sec-tag tag-lav">Leave Policy</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--lavender)">Time off<br>&amp; leave.</h2>
+    <p class="sec-lead">
+      We believe in rest. A burnt-out team puts on bad events. Take your leave — but plan it properly, communicate early, and never leave your team hanging.
+    </p>
+
+    <div class="policy-block open" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(225,252,44,0.1)">🗓️</div>
+        <div class="policy-title">Leave Entitlements</div>
+        <span class="policy-badge badge-info">Policy</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <table class="doc-table">
+          <thead><tr><th>Leave type</th><th>Days per year</th><th>Notice required</th><th>Carry forward</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Casual Leave (CL)</strong></td><td>12 days</td><td>1 day prior</td><td>No</td></tr>
+            <tr><td><strong>Sick Leave (SL)</strong></td><td>8 days</td><td>Inform by 10 AM</td><td>No</td></tr>
+            <tr><td><strong>Earned Leave (EL)</strong></td><td>15 days</td><td>7 days prior</td><td>Yes (max 15)</td></tr>
+            <tr><td><strong>Public Holidays</strong></td><td>10 days</td><td>N/A</td><td>N/A</td></tr>
+            <tr><td><strong>Comp-off</strong></td><td>As earned</td><td>Within 60 days of event</td><td>No</td></tr>
+          </tbody>
+        </table>
+        <div class="policy-highlight">
+          <p><strong>Event days are non-leave days.</strong> Leave cannot be taken during an event Aarivow is producing unless there is a medical emergency. Comp-offs are issued for weekends and holidays worked during events.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(191,143,228,0.1)">📋</div>
+        <div class="policy-title">Leave Process</div>
+        <span class="policy-badge badge-info">Policy</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <div class="policy-sub-title">How to apply</div>
+        <ol>
+          <li>Inform your direct manager first — via WhatsApp or in-person.</li>
+          <li>Apply via the leave tracking sheet on Google Drive (link shared during onboarding).</li>
+          <li>Ensure your work is handed over before you leave. No open tasks without a clear owner.</li>
+          <li>For sick leave: send a message by 10 AM on the day itself.</li>
+        </ol>
+        <div class="policy-sub-title">Leave during probation</div>
+        <p>During your 3-month probation period, only Sick Leave and Public Holidays apply. Casual and Earned Leave begin accruing from Day 1 but can only be availed after probation is confirmed, except in emergencies.</p>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(255,80,32,0.1)">🚨</div>
+        <div class="policy-title">Unplanned Absences</div>
+        <span class="policy-badge badge-required">Required</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>If you are absent without informing your manager, it is treated as <strong>Loss of Pay (LOP)</strong>. Three or more unplanned absences in a quarter will be flagged in your performance review.</p>
+        <div class="policy-warn">
+          <p><strong>No call, no show on an event day</strong> is a serious conduct issue and will be addressed formally, regardless of seniority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 09. SOCIAL MEDIA ── -->
+  <section class="doc-section" id="social">
+    <div class="sec-eyebrow">
+      <span class="sec-num">09</span>
+      <span class="sec-tag tag-pink">Social Media</span>
+    </div>
+    <h2 class="sec-title" style="color:#FFB3EE">Social<br>media rules.</h2>
+    <p class="sec-lead">
+      We are an entertainment company. Social media is part of our product. Which means what you post — as an employee — matters more than at most companies.
+    </p>
+
+    <div class="policy-block open" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(255,229,252,0.1)">✅</div>
+        <div class="policy-title">What you can share</div>
+        <span class="policy-badge badge-culture">Culture</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <ul>
+          <li>Event photos and highlights — after the event goes live publicly.</li>
+          <li>Behind-the-scenes moments with team consent.</li>
+          <li>Celebrating Aarivow's work, wins, and events.</li>
+          <li>Your personal views — clearly separated from your professional role.</li>
+          <li>Content tagged or approved by the marketing team for employee amplification.</li>
+        </ul>
+        <div class="policy-highlight">
+          <p><strong>Amplifying Aarivow's content is encouraged.</strong> Share our posts, tag us in relevant content, and be a visible ambassador of the brand — with good judgment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(255,80,32,0.1)">🚫</div>
+        <div class="policy-title">What you must NOT share</div>
+        <span class="policy-badge badge-required">Required</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <ul>
+          <li>Any details of unreleased events, artist lineups, or brand partnerships before official announcement.</li>
+          <li>Internal communications, complaints, or conflicts.</li>
+          <li>Client names, deal terms, or commercial information.</li>
+          <li>Photos or videos of artists in backstage/private settings without their consent.</li>
+          <li>Anything that could embarrass Aarivow, a client, or an artist.</li>
+          <li>Opinions on political, religious, or social issues in a way that could be attributed to Aarivow.</li>
+        </ul>
+        <div class="policy-warn">
+          <p><strong>The test:</strong> Before posting anything work-related, ask — "Would I be comfortable if this was on the front page tomorrow, with my job title next to it?" If no, don't post it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 10. IP & CONFIDENTIALITY ── -->
+  <section class="doc-section" id="ip">
+    <div class="sec-eyebrow">
+      <span class="sec-num">10</span>
+      <span class="sec-tag tag-white">IP & Confidentiality</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--white)">IP &amp;<br>confidentiality.</h2>
+    <p class="sec-lead">
+      Everything created at Aarivow — event concepts, brand decks, artist relationships, marketing strategies, IP properties — is <strong>Aarivow's intellectual property.</strong>
+    </p>
+
+    <div class="policy-block open" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(255,255,255,0.06)">📁</div>
+        <div class="policy-title">What belongs to Aarivow</div>
+        <span class="policy-badge badge-required">Required</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>Any work product you create during your employment at Aarivow — in working hours or outside them, if related to Aarivow's business — belongs to Aarivow. This includes:</p>
+        <ul>
+          <li>Event concepts, festival IP, creative themes, and show designs.</li>
+          <li>Brand pitch decks, sponsorship proposals, and pricing documents.</li>
+          <li>Artist relationships cultivated through Aarivow's network.</li>
+          <li>Marketing strategies, content frameworks, and campaign ideas.</li>
+          <li>Data: attendee data, brand contacts, vendor databases.</li>
+        </ul>
+        <div class="policy-warn">
+          <p><strong>Upon leaving Aarivow,</strong> all materials, documents, and data must be returned or deleted. Use of Aarivow's IP after employment ends — including contacting clients or artists you met through Aarivow — will be treated as a legal matter.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-block" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(255,255,255,0.06)">🤐</div>
+        <div class="policy-title">NDA & Confidentiality Agreement</div>
+        <span class="policy-badge badge-required">Sign on Day 1</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <p>All Aarivow team members sign a Non-Disclosure Agreement (NDA) on Day 1. The NDA covers:</p>
+        <ul>
+          <li>Business strategies, revenue figures, and financial information.</li>
+          <li>Brand partner identities and deal terms.</li>
+          <li>Event IP, concepts, and unannounced projects.</li>
+          <li>Artist fee structures and personal information.</li>
+          <li>Technology, tools, and systems used internally.</li>
+        </ul>
+        <p>The NDA remains in effect for <strong>2 years after your last day at Aarivow</strong>, regardless of why you left.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 11. EXPENSES ── -->
+  <section class="doc-section" id="expenses">
+    <div class="sec-eyebrow">
+      <span class="sec-num">11</span>
+      <span class="sec-tag tag-lime">Expenses</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--lime)">Expenses &amp;<br>reimbursement.</h2>
+    <p class="sec-lead">
+      We cover legitimate, pre-approved work expenses. We do not cover personal expenses dressed up as work expenses. The system works when everyone uses it honestly.
+    </p>
+
+    <div class="policy-block open" onclick="togglePolicy(this)">
+      <div class="policy-header">
+        <div class="policy-icon" style="background:rgba(225,252,44,0.1)">💰</div>
+        <div class="policy-title">What is reimbursable</div>
+        <span class="policy-badge badge-info">Policy</span>
+        <span class="policy-chevron">▾</span>
+      </div>
+      <div class="policy-body">
+        <table class="doc-table">
+          <thead><tr><th>Category</th><th>Covered</th><th>Approval needed</th></tr></thead>
+          <tbody>
+            <tr><td>Travel to events & meetings</td><td>Actual cost (economy / cab)</td><td>Manager pre-approval for trips outside city</td></tr>
+            <tr><td>Client / artist meals</td><td>Up to ₹1,500 per person</td><td>Pre-approval for groups above 4</td></tr>
+            <tr><td>Event supplies & materials</td><td>Actual cost with receipt</td><td>Pre-approval above ₹5,000</td></tr>
+            <tr><td>Printing / stationery</td><td>Actual cost with receipt</td><td>No approval needed below ₹500</td></tr>
+            <tr><td>Software / tools</td><td>Case-by-case</td><td>Always requires pre-approval</td></tr>
+          </tbody>
+        </table>
+        <div class="policy-sub-title">Reimbursement process</div>
+        <ol>
+          <li>Save all receipts (photos are acceptable).</li>
+          <li>Submit the expense form on Google Drive within <strong>7 days of the expense.</strong></li>
+          <li>Reimbursements are processed in the next payroll cycle.</li>
+          <li>Late submissions (after 30 days) may not be reimbursed.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 12. PERFORMANCE & GROWTH ── -->
+  <section class="doc-section" id="growth">
+    <div class="sec-eyebrow">
+      <span class="sec-num">12</span>
+      <span class="sec-tag tag-orange">Performance</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--orange)">Your growth<br>at Aarivow.</h2>
+    <p class="sec-lead">
+      We are building the kind of company where people grow fast — because the company is growing fast. Your growth is tied directly to your ownership and output.
+    </p>
+
+    <div class="card-grid-3" style="margin-bottom:3px">
+      <div class="card r-tl lime-bg">
+        <div class="card-label">Review cadence</div>
+        <div class="card-title">30 / 90 / 180 days</div>
+        <div class="card-body">Formal reviews at 30 days (probation check), 90 days (confirmation), and every 6 months thereafter.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">How you're assessed</div>
+        <div class="card-title">Output + Ownership + Attitude</div>
+        <div class="card-body">What did you deliver? Did you own it fully? Did you bring energy and honesty to the team?</div>
+      </div>
+      <div class="card r-tr">
+        <div class="card-label">Feedback</div>
+        <div class="card-title">Two-way, always</div>
+        <div class="card-body">Reviews are conversations. You give feedback on us too. We take it seriously and act on it where we can.</div>
+      </div>
+    </div>
+    <div class="card-grid-3">
+      <div class="card r-bl">
+        <div class="card-label">Salary revision</div>
+        <div class="card-title">Annual, merit-based</div>
+        <div class="card-body">Salary revisions happen annually in April. Exceptional performance mid-year can trigger out-of-cycle revisions — at management discretion.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Promotions</div>
+        <div class="card-title">Based on readiness, not tenure</div>
+        <div class="card-body">We promote when you've proven you can do the next role — not when you've spent enough time in the current one.</div>
+      </div>
+      <div class="card r-br orange-bg">
+        <div class="card-label">Learning</div>
+        <div class="card-title">Learn by doing here.</div>
+        <div class="card-body">The fastest learning at Aarivow comes from live events, real pitches, and real stakes. Embrace every high-pressure moment as your classroom.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 13. ROLE EXPECTATIONS ── -->
+  <section class="doc-section" id="roles">
+    <div class="sec-eyebrow">
+      <span class="sec-num">13</span>
+      <span class="sec-tag tag-blue">Role Expectations</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--blue)">What we<br>expect.</h2>
+    <p class="sec-lead">
+      Regardless of your specific role, every Aarivow team member is expected to bring the following to the table — always.
+    </p>
+
+    <div class="values-list">
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">A</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--lime);font-size:16px">Show up prepared.</div>
+          <div class="value-word">Readiness</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">Know your agenda before every meeting. Know your event brief before every event. Know your pitch before every brand call. Unpreparedness wastes everyone's time — including yours.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">B</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--orange);font-size:16px">Finish what you start.</div>
+          <div class="value-word">Follow-through</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">A task isn't done when you start it, or when you think it's done. It's done when the outcome is confirmed. Close the loop. Always. Send the follow-up. Confirm the delivery. Update the shared doc.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">C</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--lavender);font-size:16px">Raise flags early.</div>
+          <div class="value-word">Proactivity</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">If something is going wrong — a deal that's falling through, an artist who's not responding, a venue issue — tell someone immediately. The worst time to hear about a problem is after the event.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">D</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--blue);font-size:16px">Represent the brand.</div>
+          <div class="value-word">Ambassador</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">You are Aarivow everywhere you go in a professional context. How you dress, speak, and conduct yourself at events, meetings, and even in casual social settings is a reflection of this brand. Wear it well.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num-col"><div class="value-num">E</div></div>
+        <div class="value-name-col">
+          <div class="value-name" style="color:var(--lime);font-size:16px">Keep getting better.</div>
+          <div class="value-word">Growth mindset</div>
+        </div>
+        <div class="value-desc-col">
+          <div class="value-desc">The entertainment industry evolves constantly. The brands, the artists, the audiences, the platforms — all changing. <strong>Stay curious. Stay updated.</strong> The person who stops learning at Aarivow will quickly fall behind.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="inner-divider"/>
+
+    <div class="policy-highlight">
+      <p><strong>Final word:</strong> You joined Aarivow because you wanted to build something real. So did we. Let's make it count — every event, every pitch, every idea. <strong>Welcome to the team.</strong> 🎯</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Sidebar active state on scroll
+const sections = document.querySelectorAll('[id]');
+const links = document.querySelectorAll('.sb-link');
+const obs2 = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.sb-link[href="#' + e.target.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => obs2.observe(s));
+
+// Smooth scroll for sidebar links
+links.forEach(l => {
+  l.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(l.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Toggle policy blocks
+function togglePolicy(block) {
+  block.classList.toggle('open');
+}
+
+// Toggle checklist items
+function toggleCheck(item) {
+  item.classList.toggle('done');
+  updateProgress();
+}
+
+// Progress bar
+function updateProgress() {
+  const items = document.querySelectorAll('.check-item');
+  const done = document.querySelectorAll('.check-item.done');
+  const pct = Math.round((done.length / items.length) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('progpct').textContent = pct + '%';
+}
+
+updateProgress();
+</script>
+</body>
+</html>
